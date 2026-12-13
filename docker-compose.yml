@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: excursionos-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: excursion_user
+      POSTGRES_PASSWORD: excursion_password
+      POSTGRES_DB: excursionos_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mongodb:
+    image: mongo:7.0
+    container_name: excursionos-mongo
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: excursion_admin
+      MONGO_INITDB_ROOT_PASSWORD: excursion_secret
+      MONGO_INITDB_DATABASE: excursionos_nosql
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    container_name: excursionos-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: excursionos-rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: excursion_mq
+      RABBITMQ_DEFAULT_PASS: excursion_mq_pass
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+volumes:
+  postgres_data:
+  mongo_data:
+  redis_data:
+  rabbitmq_data:

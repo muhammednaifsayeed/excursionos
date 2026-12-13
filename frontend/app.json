@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "ExcursionOS",
+    "slug": "excursionos-frontend",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios", "android", "web"],
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}

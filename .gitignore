@@ -1,0 +1,12 @@
+cd E:\tour-guide-app
+if (-not (Test-Path .gitignore)) {
+@"
+node_modules/
+.expo/
+web-build/
+*.log
+.env
+.DS_Store
+dist/
+"@ | Out-File -FilePath .gitignore -Encoding utf8
+}
